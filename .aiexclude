@@ -1,0 +1,134 @@
+# .aiexclude — files excluded from AI assistant context
+#
+# Syntax is identical to .gitignore (glob patterns, ** for recursive match).
+# Purpose: keep AI context focused on source code and prevent credentials,
+# build artefacts, and binary content from being sent to AI model providers.
+#
+# Rule of thumb for each section:
+#   MUST exclude  — credentials, keys, tokens (never send to a third party)
+#   SHOULD exclude — build output, binaries (noise with no signal)
+#   MAY exclude   — generated/vendored code (context cost > benefit)
+
+# -----------------------------------------------------------------------
+# MUST: Credentials, secrets, and environment files
+# These files frequently contain tokens, passwords, or private keys.
+# Even a sample or template file can leak naming conventions for secrets.
+# -----------------------------------------------------------------------
+.env
+.env.*
+*.local
+secrets/
+credentials/
+**/*secret*
+**/*credential*
+**/*password*
+**/*token*
+
+# Java keystores and trust stores
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Certificates and private keys
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.csr
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_ecdsa
+id_ed25519
+*.ppk
+
+# -----------------------------------------------------------------------
+# MUST: Compiled bytecode and packaged artefacts
+# Binary content cannot be reasoned about as text and bloats context.
+# -----------------------------------------------------------------------
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# -----------------------------------------------------------------------
+# SHOULD: Maven build output
+# Generated entirely from source — no information the AI cannot derive
+# from pom.xml and the source tree.
+# -----------------------------------------------------------------------
+target/
+dependency-reduced-pom.xml
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# -----------------------------------------------------------------------
+# SHOULD: Gradle build output and caches
+# -----------------------------------------------------------------------
+build/
+.gradle/
+
+# -----------------------------------------------------------------------
+# SHOULD: Dependency download caches
+# Third-party library source is available upstream; including it would
+# overwhelm context without improving answers about this codebase.
+# -----------------------------------------------------------------------
+.m2/
+.gradle/caches/
+
+# -----------------------------------------------------------------------
+# SHOULD: Log files
+# Logs often contain stack traces with internal hostnames, user data,
+# or tokens printed during debugging. They carry no design signal.
+# -----------------------------------------------------------------------
+*.log
+logs/
+
+# -----------------------------------------------------------------------
+# SHOULD: IDE workspace and cache files
+# These encode editor state (window positions, recent files) rather than
+# code intent. Shared project config (.idea/*.xml excluding workspace) is
+# already visible in the non-excluded files.
+# -----------------------------------------------------------------------
+
+# IntelliJ — workspace and caches are per-developer, not project artefacts
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/dictionaries/
+.idea/sonarlint/
+.idea/httpRequests/
+.idea/.gitignore
+*.iws
+
+# Eclipse
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+
+# VS Code — local settings may contain paths or tokens specific to a machine
+.vscode/settings.json
+.vscode/launch.json
+
+# -----------------------------------------------------------------------
+# SHOULD: Test reports and coverage output
+# Generated summaries — the source of truth is the test code itself.
+# -----------------------------------------------------------------------
+**/surefire-reports/
+**/failsafe-reports/
+**/jacoco.exec
+**/jacoco/
+
+# -----------------------------------------------------------------------
+# MAY: OS-generated metadata
+# Zero signal for code understanding.
+# -----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
